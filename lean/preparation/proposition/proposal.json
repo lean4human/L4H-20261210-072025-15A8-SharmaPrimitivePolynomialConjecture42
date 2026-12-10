@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd prime $p$",
+      "id": "odd-prime",
+      "lean_fragment": "∀ (p : ℕ), p.Prime → Odd p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $K=\\mathbb{F}_{p^2}$, a field of characteristic $p$ and cardinality $p^2$.",
+      "id": "base-field",
+      "lean_fragment": "∀ (K : Type) [Field K] [Fintype K] [CharP K p],\n      Fintype.card K = p ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An element of $K$ is primitive if it has multiplicative order $p^2-1$.",
+      "id": "primitive-constant",
+      "lean_fragment": "∀ lam : K, orderOf lam = Fintype.card K - 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the polynomial $X^p+X+\\lambda$ is primitive over $\\mathbb{F}_{p^2}$.",
+      "id": "trinomial",
+      "lean_fragment": "minpoly K α = Polynomial.X ^ p + Polynomial.X + Polynomial.C lam",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A monic polynomial of degree $p$ over $K$ is primitive if it is the minimal polynomial over $K$ of an element of multiplicative order $|L|-1$ in a degree-$p$ extension $L/K$.",
+      "id": "primitive-extension-witness",
+      "lean_fragment": "∃ (L : Type) (_ : Field L) (_ : Fintype L) (_ : Algebra K L), ∃ α : L,\n          Module.finrank K L = p ∧\n            minpoly K α = Polynomial.X ^ p + Polynomial.X + Polynomial.C lam ∧\n            orderOf α = Fintype.card L - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-02f65abfe5d1332420df09905a8df3cbcfd1d2fc",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the full positive universal claim by giving the extension degree, the minimal polynomial equality and the multiplicative order of a single witness. Its independently cited refutation uses the fixed TrureTuring result at p = 41.",
+      "credit": "Avnish K. Sharma posed Conjecture 4.2 in arXiv:2608.07262v2, Section 4.2, p. 16, and reported tests through p = 37. The independently recorded formal refutation is credited to TrureTuring at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Sharma asks whether a primitive constant in the quadratic field forces this particular monic degree-p trinomial to be the minimal polynomial of a multiplicative generator in the degree-p extension.",
+      "statement": "For every odd prime $p$ and every primitive element $\\lambda$ of $\\mathbb{F}_{p^2}$, the polynomial $X^p+X+\\lambda$ is primitive over $\\mathbb{F}_{p^2}$.",
+      "title": "Sharma’s Conjecture 4.2 on primitive polynomials over finite fields"
+    },
+    "zh": {
+      "contribution": "冻结目标完整表达正向全称命题，以同一见证元的扩张次数、最小多项式等式和乘法阶给出本原性。交接引用固定的 TrureTuring 声明，以 p = 41 的实例否证该命题。",
+      "credit": "Avnish K. Sharma 在 arXiv:2608.07262v2 第 4.2 节第 16 页提出猜想 4.2，并报告截至 p = 37 的检验。形式化否证归于固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 TrureTuring 声明。",
+      "motivation": "Sharma 询问，对任意奇素数，二次有限域中的本原常数项能否保证所给首一三项式是相应扩域乘法群生成元的最小多项式。",
+      "statement": "对每个奇素数 $p$ 和 $\\mathbb{F}_{p^2}$ 中的每个本原元 $\\lambda$，多项式 $X^p+X+\\lambda$ 都是 $\\mathbb{F}_{p^2}$ 上的本原多项式。",
+      "title": "Sharma 关于有限域上本原多项式的猜想 4.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072025-15A8-SharmaPrimitivePolynomialConjecture42",
+  "review_scope": {
+    "boundary_cases": "The target begins at p = 3 and covers unbounded odd primes. Characteristic two is treated separately in Section 4.1. The alternating Frobenius condition at base-field degree two follows for every primitive lambda, as stated on p. 15.",
+    "correspondence": {
+      "conclusion": "The polynomial X to the power p plus X plus lambda is primitive over K. In Lean this yields a degree-p finite K-extension and one element with the required minimal polynomial and full multiplicative order.",
+      "correspondence": "The frozen README states the two universal quantifiers and the exact trinomial. The finite-field telescope and orderOf hypothesis express their domains, and the three conjuncts in the witness express the primitive-polynomial definition.",
+      "definitions": "Section 1, p. 2, defines a primitive element by its full multiplicative group order and a monic primitive polynomial by a minimal polynomial of such an element in the extension of degree equal to the polynomial degree.",
+      "hypotheses": "The parameters are an odd prime p, a field K of characteristic p and cardinality p squared, and a constant lambda of multiplicative order p squared minus one.",
+      "reviewer": "site-review--2UQPp7sYL-NuER52Y9_yjWX9QHEyo5I6r3nzIRh3zg",
+      "scope": "Conjecture 4.2 is the universal claim at quadratic base-field degree. Conjecture 4.1 has existential scope for all positive even base-field degrees. Remark 4.2 records computational evidence on a bounded range.",
+      "source_statement": "ArXiv:2608.07262v2, Section 4.2, Conjecture 4.2, p. 16, states that for every odd prime p and every primitive lambda in the field of order p squared, the specified trinomial is primitive over that field."
+    },
+    "dependencies": "Source correspondence uses Section 1 definitions, Conjecture 4.2 and the base-field degree-two note. The frozen target imports Mathlib and contains the proposition. The solution separately imports the fixed TrureTuring declaration.",
+    "domains": "The base field has order p squared for odd prime p. The algebra witness is a finite field extension of dimension p over K, and lambda and alpha belong to K and L respectively.",
+    "nonvacuity": "Finite fields of order p squared and their multiplicative generators exist for all covered primes. The fixed theorem also exhibits the concrete admissible parameters p = 41 and a primitive element of the field of order 1681.",
+    "preparer": "site-publication-02f65abfe5d1332420df09905a8df3cbcfd1d2fc",
+    "reviewer": "site-review--2UQPp7sYL-NuER52Y9_yjWX9QHEyo5I6r3nzIRh3zg",
+    "source_sha256": "d8d33c54bb46f1d1cbaa3ab5ae4398e1bb5751516eea7809c90f016574108e30",
+    "target_digest": "ceeab414eb19d0dc1f0018f0cada3493eb8bb338fc54a5a20202a09df77f1105"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Avnish K. Sharma"
+    ],
+    "locator": "§4.2, Conjecture 4.2, printed and PDF p. 16.",
+    "path": "README.md",
+    "prior_credit": "Avnish K. Sharma posed the conjecture and reported exhaustive checks for odd primes $3\\leq p\\leq 37$ in Remark 4.2 and Table 6. The cited TrureTuring declaration refutes the full conjecture using a primitive element at $p=41$.",
+    "revision": "02f65abfe5d1332420df09905a8df3cbcfd1d2fc",
+    "sha256": "d8d33c54bb46f1d1cbaa3ab5ae4398e1bb5751516eea7809c90f016574108e30"
+  },
+  "source_digest": "d8d33c54bb46f1d1cbaa3ab5ae4398e1bb5751516eea7809c90f016574108e30",
+  "sources": {
+    "README.md": {
+      "sha256": "d8d33c54bb46f1d1cbaa3ab5ae4398e1bb5751516eea7809c90f016574108e30"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ), p.Prime → Odd p →\n    ∀ (K : Type) [Field K] [Fintype K] [CharP K p],\n      Fintype.card K = p ^ 2 →\n      ∀ lam : K, orderOf lam = Fintype.card K - 1 →\n        ∃ (L : Type) (_ : Field L) (_ : Fintype L) (_ : Algebra K L), ∃ α : L,\n          Module.finrank K L = p ∧\n            minpoly K α = Polynomial.X ^ p + Polynomial.X + Polynomial.C lam ∧\n            orderOf α = Fintype.card L - 1\n",
+    "state": "preparing",
+    "target_digest": "ceeab414eb19d0dc1f0018f0cada3493eb8bb338fc54a5a20202a09df77f1105"
+  },
+  "target_id": "proposition"
+}
