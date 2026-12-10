@@ -24,6 +24,30 @@
           "value": "该猜想询问，当常数项为基域的本原元时，这类 $p$ 次三项式是否总是扩域乘法群生成元的最小多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "The target begins at p = 3 and covers unbounded odd primes. Characteristic two is treated separately in Section 4.1. The alternating Frobenius condition at base-field degree two follows for every primitive lambda, as stated on p. 15.",
+        "correspondence": {
+          "conclusion": "The polynomial X to the power p plus X plus lambda is primitive over K. In Lean this yields a degree-p finite K-extension and one element with the required minimal polynomial and full multiplicative order.",
+          "correspondence": "The frozen README states the two universal quantifiers and the exact trinomial. The finite-field telescope and orderOf hypothesis express their domains, and the three conjuncts in the witness express the primitive-polynomial definition.",
+          "definitions": "Section 1, p. 2, defines a primitive element by its full multiplicative group order and a monic primitive polynomial by a minimal polynomial of such an element in the extension of degree equal to the polynomial degree.",
+          "hypotheses": "The parameters are an odd prime p, a field K of characteristic p and cardinality p squared, and a constant lambda of multiplicative order p squared minus one.",
+          "reviewer": "site-review--2UQPp7sYL-NuER52Y9_yjWX9QHEyo5I6r3nzIRh3zg",
+          "scope": "Conjecture 4.2 is the universal claim at quadratic base-field degree. Conjecture 4.1 has existential scope for all positive even base-field degrees. Remark 4.2 records computational evidence on a bounded range.",
+          "source_statement": "ArXiv:2608.07262v2, Section 4.2, Conjecture 4.2, p. 16, states that for every odd prime p and every primitive lambda in the field of order p squared, the specified trinomial is primitive over that field."
+        },
+        "dependencies": "Source correspondence uses Section 1 definitions, Conjecture 4.2 and the base-field degree-two note. The frozen target imports Mathlib and contains the proposition. The solution separately imports the fixed TrureTuring declaration.",
+        "domains": "The base field has order p squared for odd prime p. The algebra witness is a finite field extension of dimension p over K, and lambda and alpha belong to K and L respectively.",
+        "evidence": {
+          "audit_sha256": "afee6871295a64b28f57a96ca2649ddba3f3321625a97c0d35307f38371842fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "76c12a5677ed588d8b8144ec3f6ecaeac0a1c0e8227ce3bde62a32cf714290ed"
+        },
+        "nonvacuity": "Finite fields of order p squared and their multiplicative generators exist for all covered primes. The fixed theorem also exhibits the concrete admissible parameters p = 41 and a primitive element of the field of order 1681.",
+        "preparer": "site-publication-02f65abfe5d1332420df09905a8df3cbcfd1d2fc",
+        "reviewer": "site-review--2UQPp7sYL-NuER52Y9_yjWX9QHEyo5I6r3nzIRh3zg",
+        "source_sha256": "d8d33c54bb46f1d1cbaa3ab5ae4398e1bb5751516eea7809c90f016574108e30",
+        "target_digest": "ceeab414eb19d0dc1f0018f0cada3493eb8bb338fc54a5a20202a09df77f1105"
+      },
       "source": {
         "authors": [
           "Avnish K. Sharma"
@@ -34,7 +58,7 @@
         "revision": "02f65abfe5d1332420df09905a8df3cbcfd1d2fc",
         "sha256": "d8d33c54bb46f1d1cbaa3ab5ae4398e1bb5751516eea7809c90f016574108e30"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ceeab414eb19d0dc1f0018f0cada3493eb8bb338fc54a5a20202a09df77f1105"
     }
   }
