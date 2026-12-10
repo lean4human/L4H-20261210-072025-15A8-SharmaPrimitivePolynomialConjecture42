@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072025-15A8-SharmaPrimitivePolynomialConjecture42",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd prime $p$ and every primitive element $\\lambda$ of $\\mathbb{F}_{p^2}$, the polynomial $X^p+X+\\lambda$ is primitive over $\\mathbb{F}_{p^2}$.",
+          "title": "Sharma’s Conjecture 4.2 on primitive polynomials over finite fields",
+          "value": "The conjecture asks whether having a primitive element of the base field as the constant coefficient forces this degree-$p$ trinomial to be the minimal polynomial of a generator of the extension field’s multiplicative group."
+        },
+        "zh": {
+          "statement": "对每个奇素数 $p$ 和 $\\mathbb{F}_{p^2}$ 中的每个本原元 $\\lambda$，多项式 $X^p+X+\\lambda$ 都是 $\\mathbb{F}_{p^2}$ 上的本原多项式。",
+          "title": "Sharma 关于有限域上本原多项式的猜想 4.2",
+          "value": "该猜想询问，当常数项为基域的本原元时，这类 $p$ 次三项式是否总是扩域乘法群生成元的最小多项式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Avnish K. Sharma"
+        ],
+        "locator": "§4.2, Conjecture 4.2, printed and PDF p. 16.",
+        "path": "README.md",
+        "prior_credit": "Avnish K. Sharma posed the conjecture and reported exhaustive checks for odd primes $3\\leq p\\leq 37$ in Remark 4.2 and Table 6. The cited TrureTuring declaration refutes the full conjecture using a primitive element at $p=41$.",
+        "revision": "02f65abfe5d1332420df09905a8df3cbcfd1d2fc",
+        "sha256": "d8d33c54bb46f1d1cbaa3ab5ae4398e1bb5751516eea7809c90f016574108e30"
+      },
+      "state": "preparing",
+      "target_digest": "ceeab414eb19d0dc1f0018f0cada3493eb8bb338fc54a5a20202a09df77f1105"
+    }
+  }
 }
