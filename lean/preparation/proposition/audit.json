@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest covered prime is 3. The oddness condition excludes 2, and Nat.Prime excludes 0, 1 and composites.",
+      "clause": "odd-prime",
+      "conclusion": "For each such p, the positive assertion applies to every indicated base field and primitive constant and requires primitive polynomial status.",
+      "definitions": "The types ℕ, Nat.Prime and Odd identify the natural prime index and its ordinary arithmetic parity as in the source.",
+      "dependencies": "Section 4.2 Conjecture 4.2 explicitly gives odd primality. The natural-number predicates come from Mathlib.",
+      "hypotheses": "Both primality and oddness are available before the field and element binders. The statement applies uniformly to each p satisfying both predicates.",
+      "nonvacuity": "The source reports instances starting with p = 3, and the fixed TrureTuring declaration instantiates the same binder at p = 41.",
+      "quantifiers": "The outer universal binder ranges over natural numbers p, and the two implications restrict the claim to every odd prime p.",
+      "scope_and_credit": "This is Avnish K. Sharma’s universal prime quantifier in arXiv:2608.07262v2, p. 16. The upper bound 37 belongs to the reported tests.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent is fixed at 2 for every covered prime. Other extension degrees over the prime field occur in Conjecture 4.1.",
+      "clause": "base-field",
+      "conclusion": "The universal conclusion over each matching K is invariant under finite-field isomorphism, which makes it the claim over the source field F indexed by p squared.",
+      "definitions": "Field K and Fintype K give a finite field. CharP K p specifies its characteristic and Fintype.card K counts its elements.",
+      "dependencies": "Section 1 defines F indexed by q to the n as the degree-n finite field extension. Uniqueness up to isomorphism identifies the Lean field models.",
+      "hypotheses": "The order of the base field is the natural power p squared, with exponent 2 fixed as in Section 4.2.",
+      "nonvacuity": "A finite field of order p squared exists for each prime p. The pinned counterexample supplies a concrete field of order 1681 when p = 41.",
+      "quantifiers": "For each fixed odd prime p the target takes an arbitrary field model K of the characteristic and cardinality specified in the source.",
+      "scope_and_credit": "The printed p. 16 fixes the quadratic base field for Sharma’s Conjecture 4.2. The Lean telescope expresses this same field up to isomorphism.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full group order is at least eight for the covered primes. The order test requires a multiplicative generator and therefore excludes zero.",
+      "clause": "primitive-constant",
+      "conclusion": "Each lam satisfying this order condition is sent to the polynomial conclusion, with the same lam inserted as the constant coefficient.",
+      "definitions": "Using the base cardinality equality, orderOf lam = Fintype.card K - 1 is exactly the multiplicative order p squared minus one from Section 1.",
+      "dependencies": "The order definition is in Section 1, p. 2. The paragraph at the end of p. 15 explains that the alternating condition is automatic here.",
+      "hypotheses": "The primitive-element hypothesis applies to the constant coefficient lam in K. For a primitive lam the order is positive and lam generates the multiplicative group.",
+      "nonvacuity": "Finite-field multiplicative groups are cyclic. The fixed theorem additionally supplies a primitive lam of order 1680 in the p = 41 instance.",
+      "quantifiers": "The Lean binder ranges over every lam in K. The order equality conditions each instance, preserving the source’s universal primitive-element scope.",
+      "scope_and_credit": "Sharma quantifies over every primitive lam. The larger-even-degree Conjecture 4.1 asks for an existential witness satisfying the alternating condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest p = 3 the source trinomial is monic of degree three, and the term X remains linear for every larger admissible prime.",
+      "clause": "trinomial",
+      "conclusion": "The minimal polynomial over K equals exactly X to the p plus X plus lam. This equality is one conjunct of the positive primitive-polynomial assertion.",
+      "definitions": "Polynomial.X is the indeterminate and Polynomial.C lam is the constant polynomial with value lam. The two displayed nonconstant terms have coefficient one.",
+      "dependencies": "The exact trinomial and base field are printed on p. 16. Section 1 supplies the meaning of minimal polynomial of a primitive extension element.",
+      "hypotheses": "The polynomial is formed over K with p an odd prime and lam a primitive element of K. Since p is at least three, the powers p, one and zero are distinct.",
+      "nonvacuity": "The prescribed trinomial is defined for each admissible p, K and lam, including the concrete witness for p = 41 in the fixed theorem.",
+      "quantifiers": "For the fixed p, K and lam in a particular instance, the equality concerns the alpha supplied by the existential conclusion.",
+      "scope_and_credit": "The source uses lowercase x for the same indeterminate written as X in the frozen manuscript and lean target. The mathematical assertion is Sharma’s Conjecture 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since p is at least 3, the required extension is proper and has order (p squared) to the power p, giving the source’s multiplicative group order.",
+      "clause": "primitive-extension-witness",
+      "conclusion": "The same witness alpha generates the multiplicative group of the degree-p extension and has the required trinomial as its minimal polynomial over K.",
+      "definitions": "Module.finrank K L is the extension degree. The minimal polynomial equality and orderOf alpha = Fintype.card L - 1 express the defining primitivity condition.",
+      "dependencies": "Section 1 defines primitivity via the degree-m extension F indexed by q to the mn. Substituting the base order p squared and m = p yields the witness type in the target.",
+      "hypotheses": "L is a field equipped with a finite enumeration and a K-algebra structure. A field homomorphism makes it an extension of the specified base field K.",
+      "nonvacuity": "A degree-p finite extension exists for any admissible K. The existence of an element satisfying the order and polynomial constraints together is the conjectural obligation.",
+      "quantifiers": "For each admissible base instance, the statement requires one finite field L with a K-algebra structure and an alpha in L meeting all three conjuncts.",
+      "scope_and_credit": "The target states Sharma’s positive claim, and the separate fixed TrureTuring theorem proves its negation via a counterexample. The source’s definition is preserved in all three conjuncts.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76c12a5677ed588d8b8144ec3f6ecaeac0a1c0e8227ce3bde62a32cf714290ed",
+  "repository": "lean4human/L4H-20261210-072025-15A8-SharmaPrimitivePolynomialConjecture42",
+  "reviewer_operation": "site-review--2UQPp7sYL-NuER52Y9_yjWX9QHEyo5I6r3nzIRh3zg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete positive statement of Conjecture 4.2 on p. 16 and the two primitivity definitions in Section 1 on p. 2 against the same frozen README and Target. The five clauses cover the odd-prime quantifier, the quadratic finite field, the universal primitive constant, the exact monic trinomial, and the extension witness with all three conjuncts. The p. 15 discussion makes the n = 2 alternating condition automatic for primitive lambda. Remark 4.2 and Table 6 report finite tests, and the fixed TrureTuring negation is cited separately from the original positive target.",
+  "source_digest": "d8d33c54bb46f1d1cbaa3ab5ae4398e1bb5751516eea7809c90f016574108e30",
+  "target_id": "proposition"
+}
